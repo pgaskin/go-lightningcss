@@ -19,7 +19,7 @@ RUN mkdir /opt/binaryen && tar -C /opt/binaryen --strip-components=1 -xf binarye
 
 FROM golang:1.26-trixie AS wasm2go
 #RUN GOPROXY=direct GONOSUMDB=github.com/ncruces/wasm2go GIT_CONFIG_COUNT=0 GIT_CONFIG_KEY_0=url.https://github.com/pgaskin/wasm2go.insteadOf GIT_CONFIG_VALUE_0=https://github.com/ncruces/wasm2go \
-RUN GOBIN=/ go install -trimpath -v github.com/ncruces/wasm2go@3acef445bce9927a8e9a9534533ca0a025c94784
+RUN GOBIN=/ go install -trimpath -v github.com/ncruces/wasm2go@3f786deabfbf0c1ac34ee5308df96532874bb239
 
 FROM rust:1.97.1-trixie AS rust-base
 RUN rustup target add wasm32-wasip1
